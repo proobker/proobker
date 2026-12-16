@@ -31,7 +31,7 @@
       <span class="muted legend" id="legend">Less </span>
     </div>
   </div>
-  <p class="muted">arrows / WASD / swipe to move · space to pause · eat every green square · <a href="https://github.com/proobker">← back to the profile</a></p>
+  <p class="muted">arrows / WASD / swipe to move · space to pause · eat the green square · <a href="https://github.com/proobker">← back to the profile</a></p>
 </main>
 <script>
 const dark = !matchMedia('(prefers-color-scheme: light)').matches;
@@ -42,7 +42,7 @@ const ROWS = 7, C = 11, G = 3, L = 30, T = 18; // cell, gap, left label width, t
 const $ = (id) => document.getElementById(id);
 const DIRS = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] };
 const canvas = $('c'), ctx = canvas.getContext('2d');
-let COLS, cells, grid, snake, dir, queue, score, total, eaten, state, timer; // state: ready | play | paused | dead | won
+let COLS, cells, left, apple, snake, dir, queue, score, total, eaten, state, timer; // state: ready | play | paused | dead | won
 let best = +localStorage.getItem('snakeBest') || 0;
 $('best').textContent = best;
 $('legend').innerHTML += LEVELS.map((c) => `<span style="background:${c}"></span>`).join('') + ' More';
@@ -59,12 +59,16 @@ function setup(data) {
 }
 
 function reset() {
-  grid = {}; // "col,row" -> cell; apples are cells with level > 0
-  for (const c of cells) grid[c.col + ',' + c.row] = { ...c };
   snake = [[3, 3], [2, 3], [1, 3], [0, 3]]; dir = [1, 0]; queue = []; score = 0; eaten = 0; state = 'ready';
-  for (const [x, y] of snake) { const g = grid[x + ',' + y]; if (g) g.level = 0; } // don't spawn on apples
+  left = cells.filter((c) => c.level > 0); // commit days not eaten yet; one at a time becomes the apple
+  placeApple();
   $('score').textContent = 0; $('msg').textContent = 'press an arrow key or swipe to start';
   clearInterval(timer); draw();
+}
+
+function placeApple() {
+  const free = left.filter((c) => !snake.some(([x, y]) => x === c.col && y === c.row));
+  apple = free[Math.floor(Math.random() * free.length)]; // undefined once every commit day is eaten
 }
 
 function turn(d) {
@@ -85,15 +89,16 @@ function tick() {
   if (state !== 'play') return;
   if (queue.length) dir = queue.shift();
   const head = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
-  const cell = grid[head[0] + ',' + head[1]];
-  const grow = cell && cell.level > 0 && (eaten + 1) % 4 === 0; // grows every 4th commit day so 7 rows stay playable
+  const ate = apple && head[0] === apple.col && head[1] === apple.row;
+  const grow = ate && (eaten + 1) % 4 === 0; // grows every 4th commit day so 7 rows stay playable
   const body = grow ? snake : snake.slice(0, -1);
   if (head[0] < 0 || head[1] < 0 || head[0] >= COLS || head[1] >= ROWS || body.some(([x, y]) => x === head[0] && y === head[1])) return end(false);
   snake = [head, ...body];
-  if (cell && cell.level > 0) {
-    eaten++; score += cell.count; cell.level = 0;
+  if (ate) {
+    eaten++; score += apple.count; left = left.filter((c) => c !== apple);
     $('score').textContent = score;
-    if (!cells.some((c) => grid[c.col + ',' + c.row].level > 0)) return end(true);
+    placeApple();
+    if (!apple) return end(true);
   }
   draw();
 }
@@ -113,7 +118,7 @@ function draw() {
     if (m !== month && c.col < COLS - 2) ctx.fillText(m, L + c.col * (C + G), 11);
     month = m;
   }
-  for (const c of cells) box(c.col, c.row, C, LEVELS[grid[c.col + ',' + c.row].level]);
+  for (const c of cells) box(c.col, c.row, C, c === apple ? LEVELS[4] : LEVELS[0]);
   snake.forEach(([x, y], i) => box(x, y, Math.max(5, C - i * 0.6), SNAKE)); // tapers toward the tail
   if (state === 'dead') { ctx.fillStyle = dark ? 'rgba(13,17,23,.6)' : 'rgba(255,255,255,.6)'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
 }
