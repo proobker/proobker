@@ -274,9 +274,9 @@ I also unlocked the hidden achievement: **"Pushed during a deadline and nothing 
 
 ---
 
-### 😂 a completely professional meme (reshuffled every 6h)
+### 😂 a completely professional meme
 
-<img src="./.github/assets/meme.jpg" alt="random programming meme" width="420" />
+<img src="https://readme-psi-gold.vercel.app/api/meme" alt="random programming meme" width="420" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./dist/github-contribution-grid-snake-dark.svg" />
