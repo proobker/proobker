@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=24&duration=2500&pause=500&color=F7A81B&center=true&vCenter=true&width=600&lines=Just+a+normal+guy.;Writes+code.+Deletes+code.+Writes+the+same+code.;9+followers,+3+of+them+are+my+roommates.;My+code+compiles+66.6%25+of+the+time.;Est.+2020,+still+clicking+;Run%3B+buttons.+It+works%3F+%E2%9E%9C+don+t+touch+it." alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=24&duration=2500&pause=500&color=F7A81B&center=true&vCenter=true&width=600&lines=Just+a+normal+guy.;Writes+code.+Deletes+code.+Writes+the+same+code.;14+followers,+3+of+them+are+my+roommates.;My+code+compiles+66.6%25+of+the+time.;Est.+2020,+still+clicking+;Run%3B+buttons.+It+works%3F+%E2%9E%9C+don+t+touch+it." alt="Typing SVG" />
 </p>
 
 ```text
@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://github.com/proobker"><img alt="Location" src="https://img.shields.io/badge/📍-Bhaktapur,_Nepal-F7A81B?style=for-the-badge" /></a>
-  <a href="https://github.com/proobker?tab=followers"><img alt="Followers" src="https://img.shields.io/badge/followers-9_(8_are_me)-blue?style=for-the-badge&logo=github" /></a>
+  <a href="https://github.com/proobker?tab=followers"><img alt="Followers" src="https://img.shields.io/badge/followers-14_(13_are_me)-blue?style=for-the-badge&logo=github" /></a>
   <a href="#"><img alt="Build" src="https://img.shields.io/badge/build-works_on_my_machine-green?style=for-the-badge" /></a>
   <a href="#"><img alt="YOLO" src="https://img.shields.io/badge/achievement-YOLO_Quickdraw-critical?style=for-the-badge" /></a>
   <a href="#"><img alt="Coffee" src="https://img.shields.io/badge/☕-level_∞-orange?style=for-the-badge" /></a>
@@ -39,8 +39,8 @@
   "bio": "🙃 Just a normal guy.",
   "location": "Bhaktapur, Nepal 🇳🇵",
   "timezone": "UTC+5:45 (yes we have an extra 45 minutes, no you can't have some)",
-  "followers": "9 (3 of them are roommates, 6 are bills)",
-  "following": "3 (only the essentials)",
+  "followers": "14 (3 of them are roommates, 11 are bills)",
+  "following": "9 (only the essentials)",
   "bugs_shipped": "all of them",
   "fixed": "none of them",
   "production_ready": false,
