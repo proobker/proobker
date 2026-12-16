@@ -1,10 +1,34 @@
 <p align="center">
-  <img src="./.github/assets/header.svg" alt="PROOBKER: just a normal guy. writes code. deletes code. writes the same code." width="100%" />
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=24&duration=2500&pause=500&color=F7A81B&center=true&vCenter=true&width=600&lines=Just+a+normal+guy.;Writes+code.+Deletes+code.+Writes+the+same+code.;9+followers,+3+of+them+are+my+roommates.;My+code+compiles+66.6%25+of+the+time.;Est.+2020,+still+clicking+;Run%3B+buttons.+It+works%3F+%E2%9E%9C+don+t+touch+it." alt="Typing SVG" />
 </p>
 
+```text
+        ██████╗ ██████╗  ██████╗  ██████╗ ██████╗ ██╗  ██╗███████╗██████╗ 
+        ██╔══██╗██╔══██╗██╔═══██╗██╔═══██╗██╔══██╗██║ ██╔╝██╔════╝██╔══██╗
+        ██████╔╝██████╔╝██║   ██║██║   ██║██████╔╝█████╔╝ █████╗  ██████╔╝
+        ██╔═══╝ ██╔══██╗██║   ██║██║   ██║██╔══██╗██╔═██╗ ██╔══╝  ██╔══██╗
+        ██║     ██║  ██║╚██████╔╝╚██████╔╝██████╔╝██║  ██╗███████╗██║  ██║
+        ╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+                                                                  
+          ═══════════════════════ SERVER: OK ──────────────────────────
+          ═══════════════════ MOTIVATION: OFFLINE ─────────────────────
+          ══════════════════ BRAIN: 3% (SEARCHING...) ────────────────
+          ═════════════════ COFFEE LEVEL: CRITICAL ────────────────────
+          ═══════════════ GITHUB STREAK: DEAD ON ARRIVAL ──────────────
+          ═════════════════════ initializing proobker v1.0 ────────────
+          ═══════════════════════════ nothing to see here 🙃 ──────────
+```
+
 <p align="center">
-  <img src="./.github/assets/badges.svg" alt="Bhaktapur, NP · followers: mostly my alts · build: works on my machine · YOLO quickdraw · coffee level ∞ · UTC+5:45 · production ready: false" width="100%" />
+  <a href="https://github.com/proobker"><img alt="Location" src="https://img.shields.io/badge/📍-Bhaktapur,_Nepal-F7A81B?style=for-the-badge" /></a>
+  <a href="https://github.com/proobker?tab=followers"><img alt="Followers" src="https://img.shields.io/badge/followers-9_(8_are_me)-blue?style=for-the-badge&logo=github" /></a>
+  <a href="#"><img alt="Build" src="https://img.shields.io/badge/build-works_on_my_machine-green?style=for-the-badge" /></a>
+  <a href="#"><img alt="YOLO" src="https://img.shields.io/badge/achievement-YOLO_Quickdraw-critical?style=for-the-badge" /></a>
+  <a href="#"><img alt="Coffee" src="https://img.shields.io/badge/☕-level_∞-orange?style=for-the-badge" /></a>
+  <a href="#"><img alt="Timezone" src="https://img.shields.io/badge/🕐-UTC_%2B5%3A45-blueviolet?style=for-the-badge" /></a>
 </p>
+
+---
 
 ### 📡 status
 
@@ -12,31 +36,37 @@
 {
   "name": "proobker",
   "legal_name": "Rabi Dahal",
-  "bio": "Just a normal guy.",
-  "location": "Bhaktapur, Nepal",
+  "bio": "🙃 Just a normal guy.",
+  "location": "Bhaktapur, Nepal 🇳🇵",
   "timezone": "UTC+5:45 (yes we have an extra 45 minutes, no you can't have some)",
-  "followers": "14 (3 of them are roommates, the rest are bills)",
+  "followers": "9 (3 of them are roommates, 6 are bills)",
+  "following": "3 (only the essentials)",
   "bugs_shipped": "all of them",
   "fixed": "none of them",
   "production_ready": false,
   "works_on_machine": true,
   "coffee": "Infinity (see graph below)",
-  "status": "I am a Great Guy"
+  "status": "I am a Great Guy ✌️"
 }
 ```
 
 ---
 
-### "my stats" (I am contractually obligated to show these)
+### 📊 "my stats" (I am contractually obligated to show these)
 
 > [!IMPORTANT]
 > I am a <mark>Great Guy</mark>. These numbers are accurate. The captions are not.
 
 <p align="center">
-  <img src="./.github/assets/stats.svg" alt="GitHub stats card: commits this year, public repos, stars, followers, top languages" width="100%" />
+  <img src="https://github-stats-extended.vercel.app/api?username=proobker&show_icons=true&count_private=true&theme=tokyonight&hide_border=true" alt="GitHub Stats" />
+  <img src="https://streak-stats.demolab.com/?user=proobker&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
 </p>
 
-<sub>No stats widget was harmed in the making of this card. It's a script I wrote, it runs every night, and it judges me.</sub>
+<p align="center">
+  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=proobker&layout=compact&theme=tokyonight&hide_border=true" alt="Top Langs" />
+</p>
+
+<sub>Yes the top-langs card is mostly my `node_modules`. Yes that's still a skill.</sub>
 
 ---
 
@@ -47,13 +77,13 @@ pie showData
     title proobker's week
     "Wondering why it was working 5 minutes ago" : 40
     "Copy-pasting from Stack Overflow" : 25
-    "npm install (again)" : 15
     "Actually writing code" : 10
+    "npm install (again)" : 15
     "Staring at green checkmark" : 5
     "Crying softly" : 5
 ```
 
-### a day in the life of a *normal guy*
+### 🚶 a day in the life of a *normal guy*
 
 ```mermaid
 journey
@@ -66,12 +96,12 @@ journey
     section Afternoon
       Open IDE: 3: Me
       Read code I wrote yesterday: 1: Me
-      Why did I write this: 1: Me
+      "Why did I write this?": 1: Me
       Rewrite it the exact same way: 2: Me
     section Night
-      Push with 'fix' (it was not a fix): 2: Me
+      "Push with 'fix' (it was not a fix)": 2: Me
       Round 2 of coffee: 5: Me
-      Sleep at 3am confident it works: 4: Me
+      Sleep at 3am confident it will work: 4: Me
 ```
 
 ### 🐛 how I fix a bug
@@ -80,32 +110,33 @@ journey
 flowchart TD
     A[Found a bug] --> B{What did you change last?}
     B -->|nothing| C[Change nothing]
-    B -->|everything| G[git revert to yesterday]
-    C --> E{It works now?}
-    G --> E
+    E{It works now?}
+    C --> E
     E -->|yes| F[continue... nervously]
-    E -->|no| H{Turned it off and on?}
+    B -->|everything| G[git revert to yesterday]
+    G --> E
+    E -->|no| H{Did you try turning it off and on?}
     H -->|yes| I[Try it 3 more times]
-    H -->|no| J[Turn it off. Turn it on.]
     I --> E
+    H -->|no| J[Turn it off. Turn it on.]
     J --> E
-    F --> K["if it works, do NOT touch it"]
+    F --> K["Warning: if it works, do NOT touch it"]
 ```
 
 ---
 
-### the skill set (heavily inflated)
+### 🛠️ the skill set (heavily inflated)
 
 | Skill | Proficiency | Honest rating |
 | --- | --- | --- |
-| TypeScript | Writes `any` and prays | bronze |
-| Kotlin | Gradle's therapist | bronze |
-| Python | `print("it works")` level | silver |
-| JavaScript | 1.5 frameworks worth | bronze |
-| CSS | `border-radius: 0` and nothing else | silver |
-| Git | `--force` daily driver | gold |
-| Debugging | `console.log` enjoyer | bronze |
-| Googling the error | Elite | gold |
+| TypeScript | Writes `any` and prays | 🥉 |
+| Kotlin | Gradle's therapist | 🥉 |
+| Python | `print("it works")` level | 🥈 |
+| JavaScript | 1.5 frameworks worth | 🥉 |
+| CSS | `color: blue` and nothing else | 🥈 |
+| Git | `--force` daily driver | 🥇 |
+| Debugging | `console.log` enjoyer | 🥉 |
+| Googling the error | Elite | 🥇 |
 
 <sup>Medals are self-awarded. Appeals will be ignored.</sup>
 
@@ -114,47 +145,64 @@ flowchart TD
 ### 📦 my pinned repos (I refuse to be serious) [^1]
 
 <details>
-  <summary><b>rakshya_app</b> — protects women, and also my reputation</summary>
+  <summary><b>rakshya_app</b> — protects women, and also my reputation 🛡️</summary>
 
-  A women's safety app built in **TypeScript**. SOS, safe places, and a "panic on purpose" button.
-  If you see it on your screen, I'm legally required to say: *it works on my machine*.
+  A women's safety app built in **TypeScript**. Features include SOS, safe places, and a "panic on purpose" button.
+  If you see it on your screen, I'm legally responsible for what I say next: *it works on my machine*.
+
+  <p align="center">
+    <img src="https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square&logo=typescript" />
+    <img src="https://img.shields.io/badge/Status-Very%20Serial-blue?style=flat-square" />
+  </p>
 </details>
 
 <details>
-  <summary><b>rakshyaa</b> — v2, now with more Kotlin and fewer crashes (allegedly)</summary>
+  <summary><b>qst</b> — turning real life into an RPG so I can finally win at something 🎮</summary>
 
-  V2 of the women's safety app, native Android in **Kotlin**. I spent 40% of the time in Gradle config purgatory.
-  The other 60%: writing comments about how the app keeps me safe from `null`.
-</details>
-
-<details>
-  <summary><b>qst</b> — turning real life into an RPG so I can finally win at something</summary>
-
-  AI-generated quests from your hobbies and location, proof uploads, and your friends vote on whether you actually did it.
+  An AI-driven quest game: hobbies + location + proof uploads = XP and badges.
   I'm basically the DM of my own life now. Critical hit: getting out of bed.
+
+  <p align="center">
+    <img src="https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square&logo=typescript" />
+    <img src="https://img.shields.io/badge/Status-Questing-blue?style=flat-square" />
+  </p>
 </details>
 
 <details>
-  <summary><b>flight-sim</b> — SkyMesh, where planes talk to each other so they don't hit each other</summary>
+  <summary><b>rakshyaa</b> — v2, now with more Kotlin and fewer crashes (allegedly) 🚀</summary>
 
-  Peer-to-peer aircraft conflict resolution simulator in **Python**. Failure-resilient, unlike me.
-  No real planes were harmed. Several simulated ones were.
+  V2 of the women's safety app. Built in **Kotlin** — which means I spent 40% of the time in Gradle config purgatory.
+  The other 60%: writing comments about how the safety app keeps me safe from `null` pointer exceptions.
+
+  <p align="center">
+    <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat-square&logo=kotlin" alt="Kotlin" />
+    <img src="https://img.shields.io/badge/Status-Compiles%20%E2%80%A6%20sometimes-blue?style=flat-square" />
+  </p>
 </details>
 
 <details>
-  <summary><b>cracked</b> — a 3D FPS (named after the developer, not the game)</summary>
+  <summary><b>rubiks-solver</b> — looks like a magic cube, is actually a tutorial gucci 🧊</summary>
 
-  Built in **Godot / GDScript**. The enemies have better pathfinding than my career.
+  A web guide that teaches you to solve a Rubik's cube. Great for the 3 people who ever asked me if I can
+  solve one. Answer: no. But I can open this website faster than you.
+
+  <p align="center">
+    <img src="https://img.shields.io/badge/Language-TypeScript-3178C6?style=flat-square&logo=typescript" />
+    <img src="https://img.shields.io/badge/Status-Can't%20solve%20it-yellow?style=flat-square" />
+  </p>
 </details>
 
 <details>
-  <summary><b>rubiks-solver</b> — looks like a magic cube, is actually a tutorial</summary>
+  <summary>💳 the real links (I stopped joking for exactly 5 lines)</summary>
 
-  A web guide that teaches you to solve a Rubik's cube. Great for the 3 people who asked if I can solve one.
-  Answer: no. But I can open this website faster than you.
+  - 🌐 Portfolio: [proobker.github.io](https://proobker.github.io)
+  - 💼 LinkedIn: [in/rabi-dahal](https://www.linkedin.com/in/rabi-dahal/)
+  - 🐙 GitHub: [@proobker](https://github.com/proobker)
+
+  *Scoff. Now back to the bit.*
 </details>
 
-[^1]: `pinned` here means "I hide them in dropdowns because GitHub only lets me pin 6 and I have trust issues."
+[^1]: `pinned` in this context means "I hide them in dropdowns because GitHub only lets me pin 6 and I have trust issues."
 
 ---
 
@@ -164,18 +212,21 @@ flowchart TD
 > Do **not** run any of my code in production. Especially the code that says "production-ready".
 
 > [!WARNING]
-> This profile is 99% jokes, 1% impostor syndrome. The remaining 0% is real documentation.
+> This profile is 99% jokes, 1% impostor syndrome. Remaining 0% is real documentation.
+
+> [!NOTE]
+> If you're here from my LinkedIn, no you're not. This is a bot. Please hire me anyway.
 
 > [!TIP]
-> Buy me a coffee. My entire personality is a side effect of caffeine withdrawal.
+> Buy me a coffee. My entire personality is a side effect of caffeine withdrawals.
 
 ---
 
-### extremely precise mathematics
+### 🧮 extremely precise mathematics
 
-$$\color{orange}{\text{bugs shipped: }} \color{red}{\infty}$$
+$$\color{orange}{\text{bugs}}\ \color{red}{\text{shipped: }} \color{red}{\infty}$$
 
-$$\color{cyan}{\text{willingness to fix them: }} \color{cyan}{0.3}$$
+$$\color{cyan}{\text{willingness to fix them: }} \color{blue}{0.3}$$
 
 $$\color{green}{\text{"it works" confidence: }} \color{green}{0.87}\ \color{gray}{\text{(unverified)}}$$
 
@@ -184,48 +235,7 @@ $$\color{green}{\text{"it works" confidence: }} \color{green}{0.87}\ \color{gray
 
 ---
 
-### 😂 field evidence (a completely professional meme wall)
-
-Every one of these has happened to me. Some of them twice.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./.github/assets/memes/01-excel-database.jpg" alt="Prison comic: 'So why are you here?' 'I use Excel as a database.' 'Stay away from me!'" width="100%" />
-      <br /><sub><b>EXHIBIT A</b> — the one crime even prison won't tolerate</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./.github/assets/memes/02-read-the-stacktrace.jpg" alt="Ratatouille meme: I don't want AI self-healing to recover it, I read my stacktrace and I fix it myself" width="100%" />
-      <br /><sub><b>EXHIBIT B</b> — me after the AI suggested the same fix three times</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./.github/assets/memes/03-pseudo-code.jpg" alt="Pawn Stars meme: Interviewer: can we do a coding test? Me: the best I can do is pseudo code" width="100%" />
-      <br /><sub><b>EXHIBIT C</b> — my interview strategy, documented</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./.github/assets/memes/05-test-password.jpg" alt="Comic: security ignores my six-month-old support ticket but instantly spots test_pwd=123 in my commit" width="100%" />
-      <br /><sub><b>EXHIBIT D</b> — fastest response time in the company</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./.github/assets/memes/04-rewrite-in-rust.jpg" alt="Butter robot meme: Rust asks its purpose; every project gets rewritten in it for no reason" width="100%" />
-      <br /><sub><b>EXHIBIT E</b> — not me. yet.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./.github/assets/memes/06-new-critical-vuln.jpg" alt="War film meme: 'AI can patch our vulns' cheering, then 'every day a new critical vuln'" width="100%" />
-      <br /><sub><b>EXHIBIT F</b> — monday standup vs. monday</sub>
-    </td>
-  </tr>
-</table>
-
-<sub>Memes found on r/ProgrammerHumor. All credit to the original creators. I just relate to them professionally.</sub>
-
----
-
-### today's plan (it's 11:47pm)
+### ✅ today's plan (it's 11:47pm)
 
 - [x] Found motivation
 - [ ] Lost motivation
@@ -235,7 +245,7 @@ Every one of these has happened to me. Some of them twice.
 - [ ] Find bug
 - [ ] Fix bug
 - [ ] *Introspect*: why am I like this
-- [ ] Push with `fix` anyway
+- [ ] Push with `fix` anyway 🥇
 
 <kbd>CTRL</kbd> + <kbd>S</kbd> for emotional support (does nothing)
 
@@ -245,37 +255,74 @@ Every one of these has happened to me. Some of them twice.
 
 ```mermaid
 flowchart LR
-    GB[Galaxy Brain] --> PR[Pull Shark]
-    YI[YOLO] --> QD[Quickdraw]
-    PR --> DPM(("Developer Program Member"))
+    GB[Galaxy Brain 🧠] --> PR[Pull Shark 🦈]
+    YI[YOLO 🎲] --> QD[Quickdraw ⚡]
+    PR --> DPM(("Developer Program Member 📜"))
 ```
 
-Also unlocked the hidden achievement: **"Pushed during a deadline and nothing broke (once)"**. Requires 1-in-a-million RNG.
+I also unlocked the hidden achievement: **"Pushed during a deadline and nothing broke (once)"**. Requires 1-in-a-million RNG.
+
+<details>
+  <summary>🏅 the full trophy case (expand to be impressed)</summary>
+
+  <p align="center">
+    <img src="./.github/assets/trophy.svg" alt="Trophies" />
+  </p>
+
+  <sub>Each trophy = a moment I Googled a fix and it worked on the first try.</sub>
+</details>
+
+---
+
+### 😂 a completely professional joke card
+
+![Jokes Card](https://readme-jokes.vercel.app/api?theme=tokyonight&hideBorder)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./dist/github-contribution-grid-snake.svg" />
+  <img alt="🐍 snake, eating my contribution graph" src="./dist/github-contribution-grid-snake.svg" />
+</picture>
 
 ---
 
 ### 📫 contact (choose your own adventure)
 
 <details>
-  <summary>Click here (this is where I keep the real links)</summary>
+  <summary>Click here to contact me (this is where I keep the real links)</summary>
 
   | Where | Link |
   | --- | --- |
-  | Portfolio | [rabidahal.com.np](https://rabidahal.com.np) |
-  | LinkedIn | [in/rabi-dahal](https://www.linkedin.com/in/rabi-dahal/) |
-  | GitHub | [github.com/proobker](https://github.com/proobker) |
-  | Report a bug in my life | [Open an issue](https://github.com/proobker/proobker/issues) |
+  | 🌐 Portfolio | [proobker.github.io](https://proobker.github.io) |
+  | 💼 LinkedIn | [in/rabi-dahal](https://www.linkedin.com/in/rabi-dahal/) |
+  | 🐙 GitHub | [github.com/proobker](https://github.com/proobker) |
+  | 🪲 Report a bug in my life | [Open an issue](https://github.com/proobker/proobker/issues) |
 
-  *Scoff. Now back to the bit.*
 </details>
 
 > [!NOTE]
-> If you're here from LinkedIn, no you're not. This is a bot. Please hire me anyway.
+> if the issue tracker is empty, it means my life is bug-free. finally.
+
+---
 
 <p align="center">
-  <img src="./.github/assets/footer.svg" alt="End of document. If it works, do not touch it." width="100%" />
+  <b>thats all. youre welcome.</b>
 </p>
 
 <p align="center">
-  <sub>crafted with coffee · smashed with <kbd>SPACE</kbd> · deployed with <i>hope</i> · made by a <b>normal guy</b> (™)</sub>
+  <sub>
+    crafted with ☕ · smashed with <kbd>SPACE</kbd> · deployed with ✨ <i>hope</i> ✨
+    <br/>made by a <b>normal guy</b> (🙃™)
+  </sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/proobker/proobker/issues"><img alt="Guestbook" src="https://img.shields.io/badge/guestbook-sign_it-important?style=social&logo=github" /></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Last%20updated-2026-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/Uptime-100%25%20(undefined)-brightgreen?style=flat-square" />
+  <img src="https://img.shields.io/badge/Credit%20card%20declined-red?style=flat-square" />
+  <img src="https://img.shields.io/badge/on%20my%20momma-valid-green?style=flat-square" />
 </p>
