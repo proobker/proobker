@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-label="proobker — Rabi Dahal, software developer, Bhaktapur, Nepal">
+  <defs>
+    <pattern id="diag" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#2E2C28"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#34322D" stroke-width="3"/>
+    </pattern>
+    <pattern id="hazard" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="28" height="28" fill="#1C1B18"/>
+      <rect width="14" height="28" fill="#FF4D00"/>
+    </pattern>
+    <pattern id="grid" width="83.333" height="360" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="360" stroke="#EFE9DC" stroke-opacity="0.06"/>
+    </pattern>
+    <style>
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .disp { font-family: 'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; }
+      .blink { animation: blink 1.1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .spin { transform-origin: 862px 158px; animation: spin 14s linear infinite; }
+      .spin2 { transform-origin: 862px 158px; animation: spin 9s linear infinite reverse; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .scan { animation: scan 4s ease-in-out infinite alternate; }
+      @keyframes scan { from { transform: translateX(0); } to { transform: translateX(560px); } }
+      @media (prefers-reduced-motion: reduce) { .blink, .spin, .spin2, .scan { animation: none; } }
+    </style>
+  </defs>
+
+  <rect width="1000" height="360" fill="url(#diag)"/>
+  <rect width="1000" height="360" fill="url(#grid)"/>
+
+  <!-- top meta rail -->
+  <g class="mono" font-size="12" fill="#EFE9DC" fill-opacity="0.55" letter-spacing="1.5">
+    <text x="40" y="38">DOC. NO. PRB-2021-001</text>
+    <text x="330" y="38">REV. 2026.12</text>
+    <text x="520" y="38">SHEET 01 / 01</text>
+  </g>
+  <line x1="40" y1="52" x2="960" y2="52" stroke="#EFE9DC" stroke-opacity="0.25"/>
+
+  <!-- registration marks -->
+  <g stroke="#FF4D00" stroke-width="2" fill="none">
+    <path d="M20 14 V34 M10 24 H30"/>
+    <path d="M980 14 V34 M970 24 H990"/>
+    <path d="M20 296 V316 M10 306 H30"/>
+    <path d="M980 296 V316 M970 306 H990"/>
+  </g>
+
+  <!-- name block -->
+  <text x="34" y="168" class="disp" font-size="128" fill="#EFE9DC" letter-spacing="-5">PROOBKER</text>
+  <rect x="40" y="186" width="560" height="4" fill="#FF4D00"/>
+  <rect class="scan" x="40" y="186" width="60" height="4" fill="#EFE9DC"/>
+
+  <g class="mono" fill="#EFE9DC">
+    <text x="40" y="222" font-size="18">RABI DAHAL — software developer<tspan class="blink" fill="#FF4D00"> █</tspan></text>
+    <text x="40" y="252" font-size="13" fill-opacity="0.6" letter-spacing="1">WEB / ANDROID / SIMULATIONS / GAMES / OCCASIONAL HARDWARE</text>
+  </g>
+
+  <!-- spec table -->
+  <g class="mono" font-size="12" letter-spacing="1">
+    <g fill="#EFE9DC" fill-opacity="0.45">
+      <text x="660" y="300">LOC</text><text x="660" y="318">UTC</text><text x="660" y="336">EST</text>
+    </g>
+    <g fill="#EFE9DC">
+      <text x="704" y="300">27.67°N 85.43°E — BHAKTAPUR, NP</text>
+      <text x="704" y="318">+05:45 (THE EXTRA 45 IS OURS)</text>
+      <text x="704" y="336">2021 — STILL COMPILING</text>
+    </g>
+  </g>
+
+  <!-- reactor disc -->
+  <g fill="none" stroke="#EFE9DC">
+    <circle cx="862" cy="158" r="92" stroke-opacity="0.18"/>
+    <g class="spin">
+      <circle cx="862" cy="158" r="76" stroke="#FF4D00" stroke-width="10" stroke-dasharray="22 10"/>
+    </g>
+    <g class="spin2">
+      <circle cx="862" cy="158" r="54" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="4 6"/>
+    </g>
+    <circle cx="862" cy="158" r="30" stroke-opacity="0.9" stroke-width="2"/>
+    <circle cx="862" cy="158" r="12" fill="#FF4D00" stroke="none"/>
+    <path d="M862 56 V76 M862 240 V260 M760 158 H780 M944 158 H964" stroke="#FF4D00" stroke-width="2"/>
+  </g>
+  <text x="862" y="276" class="mono" font-size="11" fill="#EFE9DC" fill-opacity="0.5" text-anchor="middle" letter-spacing="2">FIG. 0 — CORE</text>
+
+  <!-- hazard strip -->
+  <rect x="0" y="348" width="1000" height="12" fill="url(#hazard)"/>
+</svg>
