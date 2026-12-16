@@ -173,6 +173,13 @@ fetch('/api/readme').then((r) => r.ok ? r.text() : Promise.reject()).then((html)
     m.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
     return m.run({ nodes: charts });
   }).catch(() => {});
+  // same for math: GitHub leaves $...$ / $$...$$ in <math-renderer> for MathJax to draw
+  const math = [...page.querySelectorAll('math-renderer')];
+  if (math.length) {
+    window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, startup: { typeset: false,
+      ready: () => { MathJax.startup.defaultReady(); MathJax.typesetPromise(math); } } };
+    document.head.append(Object.assign(document.createElement('script'), { src: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js', async: true }));
+  }
   game.scrollIntoView({ block: 'center' });
 }).catch(() => {}); // README unavailable: the game alone still works
 </script>
