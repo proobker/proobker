@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160">
+  <rect width="480" height="160" rx="12" fill="#16161e" stroke="#414868" stroke-width="2"/>
+  <g fill="#9ece6a">
+    <rect x="40" y="96" width="22" height="22"/><rect x="64" y="96" width="22" height="22"/><rect x="88" y="96" width="22" height="22"/>
+    <rect x="88" y="72" width="22" height="22"/><rect x="88" y="48" width="22" height="22"/><rect x="112" y="48" width="22" height="22"/>
+  </g>
+  <rect x="136" y="48" width="22" height="22" fill="#73daca"/>
+  <rect x="188" y="52" width="14" height="14" fill="#f7768e"/>
+  <text x="250" y="78" fill="#c0caf5" font-family="Consolas, monospace" font-size="28" font-weight="bold">▶ PLAY SNAKE</text>
+  <text x="250" y="106" fill="#565f89" font-family="Consolas, monospace" font-size="14">click me, it's an actual game</text>
+</svg>

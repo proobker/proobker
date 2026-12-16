@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>proobker's snake</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1a1b26; color: #c0caf5;
+         font: 16px ui-monospace, Consolas, monospace; touch-action: none; }
+  main { text-align: center; }
+  canvas { background: #16161e; border: 2px solid #414868; border-radius: 8px; width: min(90vw, 480px); image-rendering: pixelated; }
+  #hud { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  p { color: #565f89; }
+  a { color: #7aa2f7; }
+</style>
+</head>
+<body>
+<main>
+  <div id="hud"><span>score <b id="score">0</b></span><span>best <b id="best">0</b></span></div>
+  <canvas id="c" width="480" height="480" aria-label="snake game"></canvas>
+  <p id="msg">arrows / WASD / swipe to move · space to pause</p>
+  <p><a href="https://github.com/proobker">← back to the profile</a></p>
+</main>
+<script>
+const N = 20, S = 24; // grid cells, pixels per cell
+const ctx = document.getElementById('c').getContext('2d');
+const $ = (id) => document.getElementById(id);
+const DIRS = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] };
+let snake, dir, queue, food, score, paused, dead, timer;
+let best = +localStorage.getItem('snakeBest') || 0;
+$('best').textContent = best;
+
+function placeFood() {
+  do food = [Math.floor(Math.random() * N), Math.floor(Math.random() * N)];
+  while (snake.some(([x, y]) => x === food[0] && y === food[1]));
+}
+
+function reset() {
+  snake = [[10, 10], [9, 10], [8, 10]]; dir = [1, 0]; queue = []; score = 0; paused = false; dead = false;
+  $('score').textContent = 0; $('msg').textContent = 'arrows / WASD / swipe to move · space to pause';
+  placeFood(); clearInterval(timer); timer = setInterval(tick, 110); draw();
+}
+
+function turn(d) {
+  if (dead) return reset();
+  const last = queue.at(-1) || dir; // queue lets two quick key presses both count
+  if (d[0] !== -last[0] || d[1] !== -last[1]) queue.push(d);
+}
+
+function tick() {
+  if (paused) return;
+  if (queue.length) dir = queue.shift();
+  const head = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
+  const ate = head[0] === food[0] && head[1] === food[1];
+  const body = ate ? snake : snake.slice(0, -1); // tail moves away unless we grow
+  if (head[0] < 0 || head[1] < 0 || head[0] >= N || head[1] >= N || body.some(([x, y]) => x === head[0] && y === head[1])) {
+    dead = true; clearInterval(timer);
+    $('msg').textContent = `game over: ${score}. any key / tap to retry`;
+    return draw();
+  }
+  snake = [head, ...body];
+  if (ate) {
+    $('score').textContent = ++score;
+    if (score > best) { best = score; localStorage.setItem('snakeBest', best); $('best').textContent = best; }
+    placeFood();
+  }
+  draw();
+}
+
+function draw() {
+  ctx.fillStyle = '#16161e'; ctx.fillRect(0, 0, N * S, N * S);
+  ctx.fillStyle = '#f7768e'; ctx.fillRect(food[0] * S + 4, food[1] * S + 4, S - 8, S - 8);
+  snake.forEach(([x, y], i) => { ctx.fillStyle = i ? '#9ece6a' : '#73daca'; ctx.fillRect(x * S + 1, y * S + 1, S - 2, S - 2); });
+  if (dead) { ctx.fillStyle = 'rgba(26,27,38,.7)'; ctx.fillRect(0, 0, N * S, N * S); }
+}
+
+addEventListener('keydown', (e) => {
+  const d = DIRS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (d) { e.preventDefault(); turn(d); }
+  else if (e.key === ' ') { e.preventDefault(); if (dead) reset(); else { paused = !paused; $('msg').textContent = paused ? 'paused' : ''; } }
+  else if (dead) reset();
+});
+
+let touch;
+addEventListener('touchstart', (e) => { touch = e.touches[0]; }, { passive: true });
+addEventListener('touchend', (e) => {
+  const t = e.changedTouches[0], dx = t.clientX - touch.clientX, dy = t.clientY - touch.clientY;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return dead && reset(); // a tap, not a swipe
+  turn(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
+});
+
+reset();
+</script>
+</body>
+</html>

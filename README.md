@@ -278,11 +278,9 @@ I also unlocked the hidden achievement: **"Pushed during a deadline and nothing 
 
 <img src="https://readme-psi-gold.vercel.app/api/meme" alt="random programming meme" width="420" />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./dist/github-contribution-grid-snake.svg" />
-  <img alt="🐍 snake, eating my contribution graph" src="./dist/github-contribution-grid-snake.svg" />
-</picture>
+<a href="https://readme-psi-gold.vercel.app/snake/">
+  <img src="./.github/assets/play-snake.svg" alt="🐍 play snake (an actual playable game)" width="480" />
+</a>
 
 ---
 
