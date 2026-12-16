@@ -21,7 +21,11 @@
       @keyframes spin { to { transform: rotate(360deg); } }
       .scan { animation: scan 4s ease-in-out infinite alternate; }
       @keyframes scan { from { transform: translateX(0); } to { transform: translateX(560px); } }
-      @media (prefers-reduced-motion: reduce) { .blink, .spin, .spin2, .scan { animation: none; } }
+      .ln { opacity: 0; animation: slot 24s linear infinite; }
+      @keyframes slot { 0%, 16.6% { opacity: 1; } 16.7%, 100% { opacity: 0; } }
+      .rv { transform-origin: 64px 0; animation: type 24s infinite; }
+      @keyframes type { 0% { transform: scaleX(0); animation-timing-function: steps(28); } 8%, 100% { transform: scaleX(1); } }
+      @media (prefers-reduced-motion: reduce) { .blink, .spin, .spin2, .scan, .rv { animation: none; } .ln { animation: none; } .ln:first-of-type { opacity: 1; } }
     </style>
   </defs>
 
@@ -49,9 +53,16 @@
   <rect x="40" y="186" width="560" height="4" fill="#FF4D00"/>
   <rect class="scan" x="40" y="186" width="60" height="4" fill="#EFE9DC"/>
 
-  <g class="mono" fill="#EFE9DC">
-    <text x="40" y="222" font-size="18">RABI DAHAL — software developer<tspan class="blink" fill="#FF4D00"> █</tspan></text>
-    <text x="40" y="252" font-size="13" fill-opacity="0.6" letter-spacing="1">WEB / ANDROID / SIMULATIONS / GAMES / OCCASIONAL HARDWARE</text>
+  <!-- typed one-liners: each line owns a 4s slot of a 24s loop; a stepped mask reveals it -->
+  <g class="mono" font-size="18" fill="#EFE9DC">
+    <text x="40" y="222" fill="#FF4D00">&gt;<tspan class="blink">_</tspan></text>
+    <g class="ln" style="animation-delay:0s"><mask id="m0"><rect class="rv" style="animation-delay:0s" x="64" y="200" width="590" height="32" fill="#fff"/></mask><text x="64" y="222" mask="url(#m0)">just a normal guy.</text></g>
+    <g class="ln" style="animation-delay:-20s"><mask id="m1"><rect class="rv" style="animation-delay:-20s" x="64" y="200" width="590" height="32" fill="#fff"/></mask><text x="64" y="222" mask="url(#m1)">writes code. deletes code. writes the same code.</text></g>
+    <g class="ln" style="animation-delay:-16s"><mask id="m2"><rect class="rv" style="animation-delay:-16s" x="64" y="200" width="590" height="32" fill="#fff"/></mask><text x="64" y="222" mask="url(#m2)">14 followers. 3 are my roommates.</text></g>
+    <g class="ln" style="animation-delay:-12s"><mask id="m3"><rect class="rv" style="animation-delay:-12s" x="64" y="200" width="590" height="32" fill="#fff"/></mask><text x="64" y="222" mask="url(#m3)">my code compiles 66.6% of the time.</text></g>
+    <g class="ln" style="animation-delay:-8s"><mask id="m4"><rect class="rv" style="animation-delay:-8s" x="64" y="200" width="590" height="32" fill="#fff"/></mask><text x="64" y="222" mask="url(#m4)">est. 2021, still clicking Run.</text></g>
+    <g class="ln" style="animation-delay:-4s"><mask id="m5"><rect class="rv" style="animation-delay:-4s" x="64" y="200" width="590" height="32" fill="#fff"/></mask><text x="64" y="222" mask="url(#m5)">it works? don't touch it.</text></g>
+    <text x="40" y="252" font-size="13" fill-opacity="0.6" letter-spacing="1">RABI DAHAL / WEB / ANDROID / SIMULATIONS / GAMES</text>
   </g>
 
   <!-- spec table -->
