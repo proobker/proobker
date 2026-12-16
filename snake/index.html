@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>proobker's snake</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.min.css">
 <style>
   :root { --bg: #0d1117; --fg: #e6edf3; --muted: #7d8590; --border: #30363d; --snake: #a371f7; }
   @media (prefers-color-scheme: light) { :root { --bg: #fff; --fg: #1f2328; --muted: #59636e; --border: #d1d9e0; --snake: #8250df; } }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg);
-         font: 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; touch-action: none; }
-  main { width: min(96vw, 1000px); }
-  .card { border: 1px solid var(--border); border-radius: 6px; padding: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .markdown-body { box-sizing: border-box; max-width: 1012px; margin: 24px auto; padding: 32px; border: 1px solid var(--border); border-radius: 6px; }
+  @media (max-width: 767px) { .markdown-body { margin: 0; padding: 16px; border: 0; } }
+  #game { margin: 16px 0; }
+  .card { border: 1px solid var(--border); border-radius: 6px; padding: 16px; touch-action: none; }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   canvas { width: 100%; display: block; margin: 12px 0; }
   .muted { color: var(--muted); font-size: 12px; }
@@ -19,7 +21,8 @@
 </style>
 </head>
 <body>
-<main>
+<article class="markdown-body" id="page">
+<div id="game">
   <div class="row" style="margin-bottom:8px">
     <span><b id="score">0</b> of <b id="total">…</b> contributions eaten</span>
     <span class="muted">best <b id="best">0</b></span>
@@ -32,7 +35,8 @@
     </div>
   </div>
   <p class="muted">arrows / WASD / swipe to move · space to pause · eat the green square · <a href="https://github.com/proobker">← back to the profile</a></p>
-</main>
+</div>
+</article>
 <script>
 const dark = !matchMedia('(prefers-color-scheme: light)').matches;
 const LEVELS = dark ? ['#151b23', '#033a16', '#196c2e', '#2ea043', '#56d364'] : ['#eff2f5', '#aceebb', '#4ac26b', '#2da44e', '#116329'];
@@ -136,8 +140,9 @@ addEventListener('keydown', (e) => {
 });
 
 let touch;
-addEventListener('touchstart', (e) => { touch = e.touches[0]; }, { passive: true });
-addEventListener('touchend', (e) => {
+const pad = document.querySelector('.card'); // swipes only on the board, so the rest of the page still scrolls
+pad.addEventListener('touchstart', (e) => { touch = e.touches[0]; }, { passive: true });
+pad.addEventListener('touchend', (e) => {
   if (!cells || !touch) return;
   const t = e.changedTouches[0], dx = t.clientX - touch.clientX, dy = t.clientY - touch.clientY;
   if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return (state === 'dead' || state === 'won') && reset(); // a tap, not a swipe
@@ -151,6 +156,25 @@ fetch('/api/contributions').then((r) => r.ok ? r.json() : Promise.reject())
       level: Math.random() < 0.3 ? 1 + Math.floor(Math.random() * 4) : 0, count: 1 }));
   })
   .then((data) => { for (const c of data) if (!c.level) c.count = 0; setup(data); });
+
+// wrap the game in the profile README, in the spot where the README links to this page
+fetch('/api/readme').then((r) => r.ok ? r.text() : Promise.reject()).then((html) => {
+  const game = $('game'), page = $('page');
+  page.innerHTML = html;
+  const link = page.querySelector('a[href*="/snake/"]');
+  if (link) link.replaceWith(game); else page.append(game);
+  // GitHub draws mermaid with its own script; swap the placeholders for mermaid.js
+  const charts = [...page.querySelectorAll('section[data-type="mermaid"]')].map((sec) => {
+    const pre = document.createElement('pre'); pre.className = 'mermaid';
+    pre.textContent = JSON.parse(sec.querySelector('[data-json]').dataset.json).data;
+    sec.replaceWith(pre); return pre;
+  });
+  if (charts.length) import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs').then(({ default: m }) => {
+    m.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+    return m.run({ nodes: charts });
+  }).catch(() => {});
+  game.scrollIntoView({ block: 'center' });
+}).catch(() => {}); // README unavailable: the game alone still works
 </script>
 </body>
 </html>
