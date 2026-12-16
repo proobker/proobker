@@ -274,9 +274,9 @@ I also unlocked the hidden achievement: **"Pushed during a deadline and nothing 
 
 ---
 
-### 😂 a completely professional joke card
+### 😂 a completely professional meme (reshuffled every 6h)
 
-![Jokes Card](https://readme-jokes.vercel.app/api?theme=tokyonight&hideBorder)
+<img src="./.github/assets/meme.jpg" alt="random programming meme" width="420" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./dist/github-contribution-grid-snake-dark.svg" />
