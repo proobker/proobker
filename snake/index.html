@@ -5,91 +5,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>proobker's snake</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1a1b26; color: #c0caf5;
-         font: 16px ui-monospace, Consolas, monospace; touch-action: none; }
-  main { text-align: center; }
-  canvas { background: #16161e; border: 2px solid #414868; border-radius: 8px; width: min(90vw, 480px); image-rendering: pixelated; }
-  #hud { display: flex; justify-content: space-between; margin-bottom: 8px; }
-  p { color: #565f89; }
-  a { color: #7aa2f7; }
+  :root { --bg: #0d1117; --fg: #e6edf3; --muted: #7d8590; --border: #30363d; --snake: #a371f7; }
+  @media (prefers-color-scheme: light) { :root { --bg: #fff; --fg: #1f2328; --muted: #59636e; --border: #d1d9e0; --snake: #8250df; } }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg);
+         font: 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; touch-action: none; }
+  main { width: min(96vw, 1000px); }
+  .card { border: 1px solid var(--border); border-radius: 6px; padding: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  canvas { width: 100%; display: block; margin: 12px 0; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; margin: 0 1px; }
+  a { color: #4493f8; text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
-  <div id="hud"><span>score <b id="score">0</b></span><span>best <b id="best">0</b></span></div>
-  <canvas id="c" width="480" height="480" aria-label="snake game"></canvas>
-  <p id="msg">arrows / WASD / swipe to move · space to pause</p>
-  <p><a href="https://github.com/proobker">← back to the profile</a></p>
+  <div class="row" style="margin-bottom:8px">
+    <span><b id="score">0</b> of <b id="total">…</b> contributions eaten</span>
+    <span class="muted">best <b id="best">0</b></span>
+  </div>
+  <div class="card">
+    <canvas id="c" aria-label="snake game on the contribution graph"></canvas>
+    <div class="row">
+      <span class="muted" id="msg">loading the contribution graph…</span>
+      <span class="muted legend" id="legend">Less </span>
+    </div>
+  </div>
+  <p class="muted">arrows / WASD / swipe to move · space to pause · eat every green square · <a href="https://github.com/proobker">← back to the profile</a></p>
 </main>
 <script>
-const N = 20, S = 24; // grid cells, pixels per cell
-const ctx = document.getElementById('c').getContext('2d');
+const dark = !matchMedia('(prefers-color-scheme: light)').matches;
+const LEVELS = dark ? ['#151b23', '#033a16', '#196c2e', '#2ea043', '#56d364'] : ['#eff2f5', '#aceebb', '#4ac26b', '#2da44e', '#116329'];
+const SNAKE = getComputedStyle(document.documentElement).getPropertyValue('--snake').trim();
+const FG = dark ? '#7d8590' : '#59636e';
+const ROWS = 7, C = 11, G = 3, L = 30, T = 18; // cell, gap, left label width, top label height
 const $ = (id) => document.getElementById(id);
 const DIRS = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] };
-let snake, dir, queue, food, score, paused, dead, timer;
+const canvas = $('c'), ctx = canvas.getContext('2d');
+let COLS, cells, grid, snake, dir, queue, score, total, eaten, state, timer; // state: ready | play | paused | dead | won
 let best = +localStorage.getItem('snakeBest') || 0;
 $('best').textContent = best;
+$('legend').innerHTML += LEVELS.map((c) => `<span style="background:${c}"></span>`).join('') + ' More';
 
-function placeFood() {
-  do food = [Math.floor(Math.random() * N), Math.floor(Math.random() * N)];
-  while (snake.some(([x, y]) => x === food[0] && y === food[1]));
+function setup(data) {
+  cells = data;
+  COLS = Math.max(...cells.map((c) => c.col)) + 1;
+  const dpr = devicePixelRatio || 1;
+  canvas.width = (L + COLS * (C + G)) * dpr; canvas.height = (T + ROWS * (C + G)) * dpr;
+  ctx.scale(dpr, dpr);
+  total = cells.reduce((s, c) => s + c.count, 0);
+  $('total').textContent = total;
+  reset();
 }
 
 function reset() {
-  snake = [[10, 10], [9, 10], [8, 10]]; dir = [1, 0]; queue = []; score = 0; paused = false; dead = false;
-  $('score').textContent = 0; $('msg').textContent = 'arrows / WASD / swipe to move · space to pause';
-  placeFood(); clearInterval(timer); timer = setInterval(tick, 110); draw();
+  grid = {}; // "col,row" -> cell; apples are cells with level > 0
+  for (const c of cells) grid[c.col + ',' + c.row] = { ...c };
+  snake = [[3, 3], [2, 3], [1, 3], [0, 3]]; dir = [1, 0]; queue = []; score = 0; eaten = 0; state = 'ready';
+  for (const [x, y] of snake) { const g = grid[x + ',' + y]; if (g) g.level = 0; } // don't spawn on apples
+  $('score').textContent = 0; $('msg').textContent = 'press an arrow key or swipe to start';
+  clearInterval(timer); draw();
 }
 
 function turn(d) {
-  if (dead) return reset();
+  if (state === 'dead' || state === 'won') return reset();
+  if (state === 'ready') { state = 'play'; timer = setInterval(tick, 120); $('msg').textContent = ''; }
   const last = queue.at(-1) || dir; // queue lets two quick key presses both count
   if (d[0] !== -last[0] || d[1] !== -last[1]) queue.push(d);
 }
 
+function end(won) {
+  state = won ? 'won' : 'dead'; clearInterval(timer);
+  if (score > best) { best = score; localStorage.setItem('snakeBest', best); $('best').textContent = best; }
+  $('msg').textContent = won ? `you ate the whole year (${score} contributions). any key to replay` : `game over: ${score} contributions eaten. any key / tap to retry`;
+  draw();
+}
+
 function tick() {
-  if (paused) return;
+  if (state !== 'play') return;
   if (queue.length) dir = queue.shift();
   const head = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
-  const ate = head[0] === food[0] && head[1] === food[1];
-  const body = ate ? snake : snake.slice(0, -1); // tail moves away unless we grow
-  if (head[0] < 0 || head[1] < 0 || head[0] >= N || head[1] >= N || body.some(([x, y]) => x === head[0] && y === head[1])) {
-    dead = true; clearInterval(timer);
-    $('msg').textContent = `game over: ${score}. any key / tap to retry`;
-    return draw();
-  }
+  const cell = grid[head[0] + ',' + head[1]];
+  const grow = cell && cell.level > 0 && (eaten + 1) % 4 === 0; // grows every 4th commit day so 7 rows stay playable
+  const body = grow ? snake : snake.slice(0, -1);
+  if (head[0] < 0 || head[1] < 0 || head[0] >= COLS || head[1] >= ROWS || body.some(([x, y]) => x === head[0] && y === head[1])) return end(false);
   snake = [head, ...body];
-  if (ate) {
-    $('score').textContent = ++score;
-    if (score > best) { best = score; localStorage.setItem('snakeBest', best); $('best').textContent = best; }
-    placeFood();
+  if (cell && cell.level > 0) {
+    eaten++; score += cell.count; cell.level = 0;
+    $('score').textContent = score;
+    if (!cells.some((c) => grid[c.col + ',' + c.row].level > 0)) return end(true);
   }
   draw();
 }
 
+function box(x, y, size, color) {
+  const o = (C - size) / 2;
+  ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(L + x * (C + G) + o, T + y * (C + G) + o, size, size, 2); ctx.fill();
+}
+
 function draw() {
-  ctx.fillStyle = '#16161e'; ctx.fillRect(0, 0, N * S, N * S);
-  ctx.fillStyle = '#f7768e'; ctx.fillRect(food[0] * S + 4, food[1] * S + 4, S - 8, S - 8);
-  snake.forEach(([x, y], i) => { ctx.fillStyle = i ? '#9ece6a' : '#73daca'; ctx.fillRect(x * S + 1, y * S + 1, S - 2, S - 2); });
-  if (dead) { ctx.fillStyle = 'rgba(26,27,38,.7)'; ctx.fillRect(0, 0, N * S, N * S); }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = FG; ctx.font = '10px -apple-system, Segoe UI, sans-serif';
+  ['Mon', 'Wed', 'Fri'].forEach((d, i) => ctx.fillText(d, 0, T + (i * 2 + 1) * (C + G) + 9));
+  let month;
+  for (const c of cells) if (c.row === 0) {
+    const m = new Date(c.date + 'T00:00').toLocaleString('en', { month: 'short' });
+    if (m !== month && c.col < COLS - 2) ctx.fillText(m, L + c.col * (C + G), 11);
+    month = m;
+  }
+  for (const c of cells) box(c.col, c.row, C, LEVELS[grid[c.col + ',' + c.row].level]);
+  snake.forEach(([x, y], i) => box(x, y, Math.max(5, C - i * 0.6), SNAKE)); // tapers toward the tail
+  if (state === 'dead') { ctx.fillStyle = dark ? 'rgba(13,17,23,.6)' : 'rgba(255,255,255,.6)'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
 }
 
 addEventListener('keydown', (e) => {
   const d = DIRS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (!cells) return;
   if (d) { e.preventDefault(); turn(d); }
-  else if (e.key === ' ') { e.preventDefault(); if (dead) reset(); else { paused = !paused; $('msg').textContent = paused ? 'paused' : ''; } }
-  else if (dead) reset();
+  else if (e.key === ' ') {
+    e.preventDefault();
+    if (state === 'play' || state === 'paused') { state = state === 'play' ? 'paused' : 'play'; $('msg').textContent = state === 'paused' ? 'paused' : ''; }
+    else if (state !== 'ready') reset();
+  }
+  else if (state === 'dead' || state === 'won') reset();
 });
 
 let touch;
 addEventListener('touchstart', (e) => { touch = e.touches[0]; }, { passive: true });
 addEventListener('touchend', (e) => {
+  if (!cells || !touch) return;
   const t = e.changedTouches[0], dx = t.clientX - touch.clientX, dy = t.clientY - touch.clientY;
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return dead && reset(); // a tap, not a swipe
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return (state === 'dead' || state === 'won') && reset(); // a tap, not a swipe
   turn(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
 });
 
-reset();
+fetch('/api/contributions').then((r) => r.ok ? r.json() : Promise.reject())
+  .catch(() => { // offline / scrape broke: random year so the game still works
+    const now = Date.now();
+    return Array.from({ length: 53 * 7 }, (_, i) => ({ col: Math.floor(i / 7), row: i % 7, date: new Date(now - (370 - i) * 864e5).toISOString().slice(0, 10),
+      level: Math.random() < 0.3 ? 1 + Math.floor(Math.random() * 4) : 0, count: 1 }));
+  })
+  .then((data) => { for (const c of data) if (!c.level) c.count = 0; setup(data); });
 </script>
 </body>
 </html>
