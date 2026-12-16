@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=24&duration=2500&pause=500&color=F7A81B&center=true&vCenter=true&width=600&lines=Just+a+normal+guy.;Writes+code.+Deletes+code.+Writes+the+same+code.;14+followers,+3+of+them+are+my+roommates.;My+code+compiles+66.6%25+of+the+time.;Est.+2020,+still+clicking+;Run%3B+buttons.+It+works%3F+%E2%9E%9C+don+t+touch+it." alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=22&duration=2500&pause=500&color=F7A81B&center=true&vCenter=true&width=760&lines=Just+a+normal+guy.;Writes+code.+Deletes+code.+Writes+the+same+code.;14+followers,+3+of+them+are+my+roommates.;My+code+compiles+66.6%25+of+the+time.;Est.+2020,+still+clicking+%22Run%22+buttons.;It+works%3F+%E2%9E%9C+don%27t+touch+it." alt="Typing SVG" />
 </p>
 
 ```text
